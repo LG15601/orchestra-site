@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orchestra Intelligence - L'IA Claire, Utile et Humaine pour votre SaaS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Global Styles */
+        :root {
+            --navy: #1E1E50;
+            --indigo: #5B4FE5;
+            --coral: #FF6B6B;
+            --gold: #FFB347;
+            --green: #4ECDC4;
+
+            --navy-rgb: 30, 30, 80;
+            --indigo-rgb: 91, 79, 229;
+            --coral-rgb: 255, 107, 107;
+            --gold-rgb: 255, 179, 71;
+            --green-rgb: 78, 205, 196;
+
+            --text-light: #f0f0f0;
+            --text-dark: #333;
+            --bg-light-gray: #f8f8f8;
+            --bg-dark-gray: #2a2a3a;
+
+            --max-width: 1200px;
+            --spacing-unit: 1rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--indigo);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--coral);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.8rem; }
+        p { font-size: 1.1rem; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            p { font-size: 1rem; }
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--indigo);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(var(--indigo-rgb), 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #4A3DD9; /* Slightly darker indigo */
+            box-shadow: 0 6px 20px rgba(var(--indigo-rgb), 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* IntersectionObserver Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+        .animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+        .animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+        .animate-on-scroll.delay-4 { transition-delay: 0.4s; }
+        .animate-on-scroll.delay-5 { transition-delay: 0.5s; }
+        .animate-on-scroll.delay-6 { transition-delay: 0.6s; }
+
+        /* NAV + HERO Section */
+        .hero {
+            background-color: var(--navy);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding-top: 5rem; /* Space for fixed nav */
+        }
+
+        .hero-bg-mesh {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(var(--indigo-rgb), 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(var(--coral-rgb), 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 40% 90%, rgba(var(--green-rgb), 0.1) 0%, transparent 30%);
+            background-size: 200% 200%;
+            animation: meshGradient 20s ease infinite alternate;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        @keyframes meshGradient {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.4;
+            z-index: 0;
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 150px; height: 150px; background-color: var(--indigo);
+            top: 15%; left: 10%; animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 100px; height: 100px; background-color: var(--coral);
+            top: 60%; right: 5%; animation-delay: 3s;
+        }
+        .orb-3 {
+            width: 200px; height: 200px; background-color: var(--green);
+            bottom: 10%; left: 25%; animation-delay: 6s;
+        }
+        .orb-4 {
+            width: 80px; height: 80px; background-color: var(--gold);
+            top: 30%; right: 20%; animation-delay: 9s;
+        }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 30px) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(30, 30, 80, 0.9); /* Semi-transparent navy */
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar .logo {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .navbar .nav-links a {
+            color: var(--text-light);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 101;
+        }
+
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 992px) {
+            .navbar .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--navy);
+                padding-top: 8rem;
+                align-items: center;
+                gap: 2rem;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            .navbar .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+
+        /* SOCIAL PROOF Section */
+        .social-proof {
+            background-color: var(--bg-light-gray);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .social-proof h2 {
+            margin-bottom: 3rem;
+        }
+
+        .logo-scroll-container {
+            overflow: hidden;
+            position: relative;
+            white-space: nowrap;
+            padding: 2rem 0;
+        }
+
+        .logo-scroll-track {
+            display: inline-block;
+            animation: scrollLogos 30s linear infinite;
+        }
+
+        .logo-item {
+            display: inline-block;
+            width: 140px;
+            height: 70px;
+            background-color: var(--navy);
+            margin: 0 3rem;
+            border-radius: 8px;
+            vertical-align: middle;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+            filter: grayscale(100%);
+        }
+
+        .logo-item:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        @keyframes scrollLogos {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* VALUE PROP Section */
+        .value-prop {
+            background-color: #fff;
+            color: var(--text-dark);
+        }
+
+        .value-prop h2 {
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pain-points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .pain-point-card {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: left;
+            border: 1px solid #eee;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pain-point-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .pain-point-card .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--indigo);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(var(--indigo-rgb), 0.2);
+        }
+
+        .pain-point-card h3 {
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        /* HOW IT WORKS Section */
+        .how-it-works {
+            background-color: var(--bg-dark-gray);
+            color: var(--text-light);
+        }
+
+        .how-it-works h2 {
+            color: var(--text-light);
+            margin-bottom: 4rem;
+        }
+
+        .process-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding: 3rem 0;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .process-grid::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--indigo), var(--green), var(--coral));
+            z-index: 0;
+            transform: translateY(-50%);
+            display: none; /* Hide line on small screens */
+        }
+
+        @media (min-width: 768px) {
+            .process-grid::before {
+                display: block;
+            }
+        }
+
+        .process-card {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .process-card .step-num {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--coral);
+            color: var(--text-light);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .process-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .process-card p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* FEATURES Section */
+        .features {
+            background-color: #fff;
+            color: var(--text-dark);
+        }
+
+        .features h2 {
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(var(--indigo-rgb), 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(var(--indigo-rgb), 0.15);
+            border-color: var(--indigo);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--green);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(var(--green-rgb), 0.2);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--navy);
+        }
+
+        /* TESTIMONIAL Section */
+        .testimonial {
+            background-color: var(--bg-dark-gray);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .testimonial-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            background-color: rgba(30, 30, 80, 0.8);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--coral);
+            border-radius: 2px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1.6rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        .testimonial-card .author-title {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+
+        /* CTA Section */
+        .call-to-action {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 8rem 0;
+        }
+
+        .call-to-action h2 {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        .call-to-action p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .call-to-action .btn-primary {
+            padding: 1.2rem 3rem;
+            font-size: 1.25rem;
+            background-color: var(--coral);
+            box-shadow: 0 6px 20px rgba(var(--coral-rgb), 0.4);
+        }
+
+        .call-to-action .btn-primary:hover {
+            background-color: #FF5252; /* Slightly darker coral */
+            box-shadow: 0 8px 25px rgba(var(--coral-rgb), 0.5);
+        }
+
+        /* FOOTER Section */
+        .footer {
+            background-color: var(--navy);
+            color: var(--text-light);
+            padding: 4rem 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-light);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .footer-bottom .slogan {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">Orchestra Intelligence</a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#hero">Accueil</a>
+            <a href="#value-prop">Pourquoi nous ?</a>
+            <a href="#how-it-works">Comment ça marche ?</a>
+            <a href="#features">Fonctionnalités</a>
+            <a href="#testimonial">Témoignages</a>
+            <a href="#cta">Contact</a>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <main>
+        <!-- NAV + HERO Section -->
+        <section id="hero" class="hero">
+            <div class="hero-bg-mesh"></div>
+            <div class="floating-orb orb-1"></div>
+            <div class="floating-orb orb-2"></div>
+            <div class="floating-orb orb-3"></div>
+            <div class="floating-orb orb-4"></div>
+
+            <div class="hero-content animate-on-scroll">
+                <h1>L'intelligence des agents IA, au service de votre SaaS</h1>
+                <p>Débloquez une nouvelle dimension de personnalisation, d'automatisation et de performance pour votre produit avec des agents IA autonomes et éthiques.</p>
+                <div class="cta-buttons">
+                    <a href="#cta" class="btn btn-primary">Découvrir la démo</a>
+                    <a href="#features" class="btn btn-secondary">Explorer les fonctionnalités</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL PROOF Section -->
+        <section class="social-proof">
+            <div class="container">
+                <h2 class="animate-on-scroll">Ils nous font confiance</h2>
+                <div class="logo-scroll-container animate-on-scroll delay-1">
+                    <div class="logo-scroll-track">
+                        <!-- Duplicate content for seamless scroll -->
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <!-- End of duplicate content -->
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                        <div class="logo-item"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VALUE PROP Section -->
+        <section id="value-prop" class="value-prop">
+            <div class="container text-center">
+                <h2 class="animate-on-scroll">L'IA est partout. L'intelligence, nulle part.</h2>
+                <p class="animate-on-scroll delay-1">La promesse de l'IA est immense, mais sa mise en œuvre génère souvent plus de complexité que de valeur ajoutée réelle. Nous résolvons ces défis.</p>
+                <div class="pain-points-grid">
+                    <div class="pain-point-card animate-on-scroll delay-2">
+                        <div class="icon">💡</div>
+                        <h3>Manque de pertinence contextuelle</h3>
+                        <p>Les IA génériques peinent à s'adapter aux spécificités de votre métier et de vos données, offrant des réponses souvent imprécises ou hors sujet.</p>
+                    </div>
+                    <div class="pain-point-card animate-on-scroll delay-3">
+                        <div class="icon">⚙️</div>
+                        <h3>Intégration complexe et coûteuse</h3>
+                        <p>Déployer des solutions IA robustes demande des ressources techniques et financières considérables, souvent au-delà des capacités des équipes SaaS.</p>
+                    </div>
+                    <div class="pain-point-card animate-on-scroll delay-4">
+                        <div class="icon">⚖️</div>
+                        <h3>Problèmes d'éthique et de contrôle</h3>
+                        <p>La "boîte noire" des IA soulève des questions de transparence, de biais et de conformité, rendant difficile la confiance et la gouvernance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS Section -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="container text-center">
+                <h2 class="animate-on-scroll">Notre approche : Intelligence orchestrée, résultats garantis</h2>
+                <p class="animate-on-scroll delay-1" style="max-width: 800px; margin: 0 auto 3rem auto; opacity: 0.9;">Nous transformons vos défis en opportunités grâce à une méthodologie éprouvée, de l'analyse initiale au déploiement d'agents IA autonomes.</p>
+                <div class="process-grid">
+                    <div class="process-card animate-on-scroll delay-2">
+                        <div class="step-num">1</div>
+                        <h3>Analyse Approfondie</h3>
+                        <p>Nous plongeons dans votre écosystème SaaS pour identifier les points de friction, les opportunités d'amélioration et les objectifs stratégiques.</p>
+                    </div>
+                    <div class="process-card animate-on-scroll delay-3">
+                        <div class="step-num">2</div>
+                        <h3>Architecture Intelligente</h3>
+                        <p>Conception sur mesure d'agents IA, définissant leurs rôles, leurs interactions et leur intégration fluide avec vos systèmes existants.</p>
+                    </div>
+                    <div class="process-card animate-on-scroll delay-4">
+                        <div class="step-num">3</div>
+                        <h3>Déploiement & Optimisation</h3>
+                        <p>Mise en production sécurisée, suivi continu et ajustements proactifs pour garantir une performance optimale et évolutive de vos agents.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES Section -->
+        <section id="features" class="features">
+            <div class="container text-center">
+                <h2 class="animate-on-scroll">Des agents IA conçus pour l'excellence de votre SaaS</h2>
+                <p class="animate-on-scroll delay-1" style="max-width: 800px; margin: 0 auto 3rem auto;">Nos fonctionnalités sont pensées pour apporter une valeur concrète et mesurable à chaque étape de votre parcours client.</p>
+                <div class="features-grid">
+                    <div class="feature-card animate-on-scroll delay-2">
+                        <div class="icon">🤖</div>
+                        <h3>Agents Autonomes</h3>
+                        <p>Des IA qui agissent et apprennent de manière indépendante, gérant des tâches complexes sans intervention humaine constante.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll delay-3">
+                        <div class="icon">🧠</div>
+                        <h3>Apprentissage Contextuel</h3>
+                        <p>Agents entraînés sur vos données spécifiques, garantissant une compréhension profonde de votre domaine et de vos utilisateurs.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll delay-4">
+                        <div class="icon">🎯</div>
+                        <h3>Personnalisation Avancée</h3>
+                        <p>Offrez des expériences hyper-personnalisées à chaque utilisateur, anticipant leurs besoins et leurs préférences.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll delay-5">
+                        <div class="icon">⚡</div>
+                        <h3>Automatisation Intelligente</h3>
+                        <p>Automatisez les processus répétitifs et chronophages, libérant vos équipes pour des tâches à plus forte valeur ajoutée.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll delay-6">
+                        <div class="icon">📊</div>
+                        <h3>Analyse Prédictive</h3>
+                        <p>Anticipez les tendances, identifiez les risques et optimisez vos stratégies grâce à des insights basés sur l'IA.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll delay-7">
+                        <div class="icon">🔒</div>
+                        <h3>Sécurité & Conformité</h3>
+                        <p>Des solutions conçues avec une attention particulière à la protection des données et au respect des réglementations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL Section -->
+        <section id="testimonial" class="testimonial">
+            <div class="container">
+                <div class="testimonial-card animate-on-scroll">
+                    <blockquote>
+                        "Orchestra Intelligence a transformé notre approche de l'IA. Leurs agents ont non seulement automatisé nos processus clés, mais ont aussi apporté une profondeur de personnalisation que nous pensions impossible. Un véritable game-changer pour notre SaaS !"
+                    </blockquote>
+                    <p class="author">Sophie Dubois</p>
+                    <p class="author-title">CEO, TechFlow Solutions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta" class="call-to-action">
+            <div class="container animate-on-scroll">
+                <h2>Prêt à orchestrer l'intelligence dans votre SaaS ?</h2>
+                <p>Contactez-nous pour une consultation gratuite et découvrez comment les agents IA peuvent propulser votre produit vers de nouveaux sommets.</p>
+                <a href="#" class="btn btn-primary">Planifier une démo</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col animate-on-scroll">
+                    <h4>Orchestra Intelligence</h4>
+                    <p>L'IA Claire, Utile et Humaine.</p>
+                    <p style="margin-top: 1rem;">123 Rue de l'Innovation<br>75000 Paris, France</p>
+                    <p>contact@orchestra.ai</p>
+                </div>
+                <div class="footer-col animate-on-scroll delay-1">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#hero">Accueil</a></li>
+                        <li><a href="#value-prop">Pourquoi nous ?</a></li>
+                        <li><a href="#how-it-works">Comment ça marche ?</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col animate-on-scroll delay-2">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Études de cas</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Carrières</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col animate-on-scroll delay-3">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="#">Politique de Confidentialité</a></li>
+                        <li><a href="#">Conditions Générales</a></li>
+                        <li><a href="#">Mentions Légales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom animate-on-scroll delay-4">
+                <p class="slogan">L'IA Claire, Utile et Humaine</p>
+                <p>&copy; 2023 Orchestra Intelligence. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // IntersectionObserver for scroll animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: Unobserve after animation to prevent re-triggering
+                        // observer.unobserve(entry.target);
+                    } else {
+                        // Optional: Remove class if not intersecting to allow re-triggering on scroll back
+                        // entry.target.classList.remove('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+
+            // Hamburger menu functionality
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.classList.toggle('no-scroll'); // Optional: prevent scroll when menu is open
+            });
+
+            // Close menu when a link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    document.body.classList.remove('no-scroll');
+                });
+            });
+
+            // Feature card hover effect for dynamic glow
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
